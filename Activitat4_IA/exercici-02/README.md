@@ -102,14 +102,12 @@ Deseu l'script `lab.py` a l'arrel del repositori (no en aquesta carpeta).
 
 1. Quants intents us han calgut? Quins errors ha comès el model (nom del model, paràmetres, lectura dels arguments...) i com els heu resolt?
 
-Han calgut uns 6 intents fins a obtenir un script completament funcional. Els principals errors del model han estat:
+Han calgut uns 6 intents fins a obtenir un script funcional. Els principals errors del model han estat:
 
-Confondre l'exemple de sortida amb la tasca ja que en el primer intent, en lloc d'escriure codi Python, ha repetit la sortida d'exemple (Algorisme). Ho vaig resoldre demanant explícitament un programa en Python dins un bloc de codi.
+Confondre l'exemple de sortida amb la tasca ja que en el primer intent, en lloc d'escriure codi Python, ha repetit la sortida d'exemple. Ho vaig resoldre demanant explícitament un programa en Python dins un bloc de codi.
 
-Gestió de l'execució sense arguments: inicialment no comprovava si es passaven arguments i argparse llançava l'error the following arguments are required: prompt. Quan li vaig demanar que ho corregís, primer va posar la comprovació (if not args.prompt: / if len(sys.argv) == 1:) després de parser.parse_args() (codi mort) i, en un altre intent, abans de definir la variable parser (que provocava un NameError). Es va resoldre indicant-li l'ordre exacte de les instruccions.
-
-Format de sortida incomplet: en una iteració va respectar l'estructura però va deixar buits els print (Prompt: , vegades: , temperature: ) i mantenia el prefix Resposta X: en lloc de 1. . Ho vaig solucionar especificant-li exactament les línies print amb les variables corresponents.
+Gestió de l'execució sense arguments: inicialment no comprovava si es passaven arguments i argparse llançava l'error "the following arguments are required: prompt". Quan li vaig demanar que ho corregís, primer va posar la comprovació (if not args.prompt: / if len(sys.argv) == 1:) després de parser.parse_args() i, en un altre intent ho va posar abans de definir la variable parser (que provocava un NameError). Es va resoldre indicant-li l'ordre exacte de les instruccions.
 
 2. Heu llegit el codi abans d'executar-lo? Per què és important entendre el que s'executa a l'ordinador, encara que l'hagi escrit un model?
 
-Sí, l'he revisat abans de cada execució. És fonamental entendre el codi generat per un model perquè els LLM petits sovint cometen errors de lògica o d'ordre d'execució que no sempre salten a la vista (com comprovar una condició després de parse_args() o fer servir una variable abans de declarar-la). A més, per seguretat i control, mai s'ha d'executar codi a cegues al propi equip sense verificar que no fa operacions no desitjades (esborrar fitxers, fer peticions externes inesperades o entrar en bucles infinits) i perquè, si cal ampliar l'script en exercicis posteriors, cal saber com funciona per dins.
+Sí, l'he revisat abans de cada execució. És imprescindible entendre el codi generat per un model perquè els LLM petits sovint cometen errors de lògica o d'ordre d'execució que no sempre salten a la vista. A més, per seguretat no s'ha d'executar codi a cegues sense verificar que no fa operacions no desitjades.

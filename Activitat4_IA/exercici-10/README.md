@@ -28,13 +28,13 @@ Aquest exercici no necessita `lab.py`: feu servir directament l'ordre `ollama ru
 
 1. Per què fallaria `json.loads` amb la primera resposta (la de sense `--format`), si el contingut sembla correcte?
 
-   **Resposta:**
+   **Resposta: Perquè sense --format json el model afegeix els delimitadors (```json a la primera línia i ``` a l'última línia). json.loads espera un JSON pur i quan troba aquestes marques llança un error de parsejat tot i que l'objecte estigui ben formatat.**
 
 2. Què fa `--format json`? Garanteix que les dades siguin correctes o només que el format sigui vàlid? (Penseu en el camp `port`.)
 
-   **Resposta:**
+   **Resposta: --format json força que la sortida compleixi la sintaxi de JSON vàlid però no garanteix que les dades o els tipus siguin correctes. En les proves, port surt sempre com a cadena de text i no com a enter, i tampoc s'assegura que el model no s'equivoqui al extreure un camp o al inventar-se un valor**
 
 3. En quin tipus d'aplicació necessitaríeu que el model respongués sempre en JSON?
 
-   **Resposta:**
+   **Resposta: En qualsevol aplicació on un programa hagi de llegir i fer servir les dades automàticament sense que una persona les copiï a mà: per exemple, per llegir logs o errors o extreure dades d'un formulari o factura**
 

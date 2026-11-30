@@ -46,24 +46,24 @@
 
 | Prompt | gemma3:1b | gemma3:4b |
 | :- | :- | :- |
-| Lletres «r» a «strawberry» (la resposta correcta és 3) | | |
-| Lletres «r» a «ferrocarril» (la resposta correcta és 4) | | |
-| Frase en català (s'entén? té errors?) | | |
-| 17 × 23 (la resposta correcta és 391) | | |
-| Ha respost en català? | | |
-| Velocitat (tokens per segon) | | |
+| Lletres «r» a «strawberry» (la resposta correcta és 3) | Diu 1 — Malament | Diu 2 - Malament |
+| Lletres «r» a «ferrocarril» (la resposta correcta és 4) | Diu 2 - Malament | Diu 2 - Malament |
+| Frase en català (s'entén? té errors?) | En lloc d'una frase, dona 4 frases amb errors  | S'entén bé i fa una sola frase |
+| 17 × 23 (la resposta correcta és 391) | Encerta 391 pas a pas, però respon en italià | Encerta 391 pas a pas  |
+| Ha respost en català? | No totes (3 en català, 1 en italià) | Sí  |
+| Velocitat (tokens per segon) | 34,6 – 40,9 tokens/s | 13,2 – 14,3 tokens/s |
 
 ## Preguntes
 
 1. Quines diferències de qualitat observeu entre els dos models?
 
-   **Resposta:**
+   **Resposta: gemma3:4b segueix millor les instruccions, manté el català en totes les respostes i redacta explicacions més estructurades. gemma3:1b té més errors d'ortografia en català, canvia a l'italià en la multiplicació i no respecta el format d'una frase. Cap dels dos models ha encertat el recompte de lletres "r", però tots dos han calculat bé 17 × 23 = 391**
 
 2. I de velocitat? Quin és l'equilibri entre mida, qualitat i recursos?
 
-   **Resposta:**
+   **Resposta: gemma3:1b és gairebé tres vegades més ràpid que gemma3:4b i consumeix menys memòria. Un model petit convé quan es necessita molta velocitat o poc consum de recursos en tasques senzilles, mentre que un model més gran és preferible quan cal més precisió, seguiment d'instruccions o raonament més fi**
 
 3. Per què creieu que comptar lletres és difícil per a un LLM? (Pista: el model veu tokens, no lletres.)
 
-   **Resposta:**
+   **Resposta: Perquè els LLM no processen el text caràcter a caràcter, sinó que el divideixen en tokens. Això fa que una paraula no es llegeixi com una llista de lletres individuals i que el model hagi de deduir o reconstruir els caràcters del token, cosa que afavoreix errors en comptar lletres concretes.**
 

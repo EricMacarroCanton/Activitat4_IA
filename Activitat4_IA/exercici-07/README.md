@@ -57,8 +57,8 @@ El **context** (`num_ctx`) és la «memòria de treball» del model: el nombre m
 
 | Mida del text | `num_ctx` 2048 | `num_ctx` 8192 |
 | :- | :- | :- |
-| 1000 tokens | | |
-| 6000 tokens | | |
+| 1000 tokens | prompt_eval_count: 1003 — Sí | prompt_eval_count: 1003 — Sí |
+| 6000 tokens | Error 400 — No | prompt_eval_count: 5994 — Sí |
 
 Un context més gran gasta més memòria RAM. Si l'ordinador va just, genereu un text de 3000 tokens i proveu `num_ctx` 2048 i 4096 en lloc de 8192. Atenció: Ollama no accepta contextos inferiors a 2048 tokens (si demaneu 512, el puja a 2048). Podeu comprovar el context real amb `ollama ps` en un altre terminal (columna `CONTEXT`).
 
@@ -68,17 +68,17 @@ Fixeu-vos que amb `num_ctx` 2048 el `prompt_eval_count` del text de 6000 tokens 
 
 1. Mireu la taula. Amb quines combinacions de mida del text i `num_ctx` recorda el codi el model i amb quines no? Quina relació hi ha entre la mida del text i `num_ctx`?
 
-   **Resposta:**
+   **Recorda el codi quan la mida del text és inferior a num_ctx. En canvi, falla amb 6000 tokens i num_ctx 2048 perquè el text supera la finestra i Ollama rebutja la petició amb un error 400.**
 
 2. Per què el model «omet» el principi del text quan aquest és més llarg que el context?
 
-   **Resposta:**
+   **La finestra de context (num_ctx) fixa el màxim de tokens que el model pot processar alhora. Quan el prompt excedeix aquest límit, el sistema conserva el final del text i descarta l'inici o directament rebutja el prompt per superar el límit.**
 
 3. Quin problema pràctic us podeu trobar si feu servir un model local per resumir documents llargs?
 
-   **Resposta:**
+   **Si el document supera el num_ctx configurat, el model perdrà part de la informació o donarà error en processar-lo. D'altra banda, augmentar molt num_ctx dispara el consum de memòria RAM i alenteix la generació, de manera que en la pràctica cal dividir els documents llargs en fragments**
 
 4. Si amb 2048 el model ha respost una cosa inventada o ha negat que hi hagi cap codi: per què és perillós que ho digui amb seguretat, en lloc de dir que no ho sap?
 
-   **Resposta:**
+   **Perquè si el model afirma amb seguretat una dada inventada o assegura que una informació no existeix al document, l'usuari o una aplicació automatitzada pot donar aquesta resposta per bona i prendre decisions errònies sense detectar que el model no havia vist tot el text**
 

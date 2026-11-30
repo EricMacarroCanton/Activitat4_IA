@@ -40,7 +40,7 @@
 
 1. Ordeneu A, B i C de més a menys varietat. Per què `top_k` 2 i `top_p` 0.3 redueixen el nombre d'emojis diferents?
 
-   **A (3 emojis diferents) > B (2 emojis diferents) > C (1 emoji diferent). Amb top_k = 2, el model només pot escollir entre els 2 tokens més probables en cada pas, descartant la resta d'opcions. Amb top_p = 0.3, només es mantenen els tokens dels quals la suma de probabilitats arriba com a màxim al 30%, de manera que si un emoji ja concentra bona part d'aquesta probabilitat, queda com l'única opció disponible.**
+   **A (3 emojis diferents) - B (2 emojis diferents) - C (1 emoji diferent). Amb top_k = 2, el model només pot escollir entre els 2 tokens més probables en cada pas descartant la resta d'opcions. Amb top_p = 0.3, només es mantenen els tokens dels quals la suma de probabilitats arriba com a màxim al 30%, de manera que si un emoji ja té bona part d'aquesta probabilitat, queda com l'única opció disponible.**
 
 2. Quin valor de `top_k` hauria de tenir la configuració B perquè el model es comportés com si la temperatura fos 0? Per què?
 

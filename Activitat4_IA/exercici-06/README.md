@@ -26,13 +26,13 @@
 
 2. Compareu el començament de la resposta amb `num_predict` 200 i sense límit. El model «sap» que té un límit o simplement es talla? Com aconseguiríeu una resposta curta però completa?
 
-   **Resposta:**
+   **El començament és igual a les tres execucions i el model no sap quin límit de tokens té ni intenta tancar la frase abans d'arribar-hi, per això amb 200 es talla a mig fer mentre que amb -1 continua fins a acabar tota l'explicació i el comiat. Per aconseguir una resposta curta però completa, cal posar-ho explícitament al prompt i fixar un num_predict ample perquè no quedi tallada a mig camí.**
 
 3. El valor d'`eval_count` coincideix amb el nombre de paraules? Per què creieu que no?
 
-   **Resposta:**
+   **No coincideix ja que eval_count sempre és més alt que el nombre de paraules. Això passa perquè els models treballen amb tokens i no amb paraules completes i cada signe de puntuació, apòstrof... també pot comptar com a token.**
 
 4. En quin cas us interessaria limitar els tokens d'una resposta (cost, temps, interfície)?
 
-   **Resposta:**
+   **Per cost interessaria en APIs que cobren per token generat ja que limitar la sortida evita pagar de més per respostes excessivament llargues. En quant a temps els tokens es generen seqüencialment, un límit més baix redueix el temps d'espera. En interficies es limita quan la resposta ha d'estar en un espai reduït i cal evitar que ocupi massa espai o trenqui el disseny.**
 

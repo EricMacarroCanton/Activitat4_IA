@@ -5,7 +5,25 @@ import ollama
 
 def main():
     parser = argparse.ArgumentParser(description="Genera text amb Ollama.")
-    parser.add_argument("prompt", type=str, help="El prompt a generar.")
+    parser.add_argument(
+        "prompt",
+        type=str,
+        nargs="?",
+        default=None,
+        help="El prompt a generar (opcional si s'indica --fitxer).",
+    )
+    parser.add_argument(
+        "--fitxer",
+        type=str,
+        default=None,
+        help="Fitxer de text per fer servir com a prompt.",
+    )
+    parser.add_argument(
+        "--model",
+        type=str,
+        default="gemma3:4b",
+        help="Model d'Ollama a fer servir (per defecte: gemma3:4b).",
+    )
     parser.add_argument(
         "--vegades",
         type=int,
@@ -42,6 +60,12 @@ def main():
         default=None,
         help="Nombre màxim de tokens a generar (per defecte: None).",
     )
+    parser.add_argument(
+        "--num_ctx",
+        type=int,
+        default=None,
+        help="Mida del context (per defecte: None).",
+    )
 
     if len(sys.argv) == 1:
         parser.print_help()
@@ -49,7 +73,19 @@ def main():
 
     args = parser.parse_args()
 
-    print(f"Prompt: {args.prompt}")
+    if args.fitxer is not None:
+        with open(args.fitxer, "r", encoding="utf-8") as f:
+            prompt_text = f.read()
+    elif args.prompt is not None:
+        prompt_text = args.prompt
+    else:
+        parser.error("Cal indicar un prompt o --fitxer.")
+
+    print(f"Model: {args.model}")
+    if args.fitxer is not None:
+        print(f"Fitxer: {args.fitxer}")
+    else:
+        print(f"Prompt: {prompt_text}")
     print(f"vegades: {args.vegades}")
     print(f"temperature: {args.temperature}")
     if args.seed is not None:
@@ -60,6 +96,8 @@ def main():
         print(f"top_p: {args.top_p}")
     if args.num_predict is not None:
         print(f"num_predict: {args.num_predict}")
+    if args.num_ctx is not None:
+        print(f"num_ctx: {args.num_ctx}")
     print()
 
     for i in range(1, args.vegades + 1):
@@ -72,15 +110,26 @@ def main():
             options["top_p"] = args.top_p
         if args.num_predict is not None:
             options["num_predict"] = args.num_predict
+        if args.num_ctx is not None:
+            options["num_ctx"] = args.num_ctx
 
         response = ollama.generate(
-            model="gemma3:4b",
-            prompt=args.prompt,
+            model=args.model,
+            prompt=prompt_text,
             options=options,
         )
-        tokens = response.get("eval_count")
+        eval_count = response.get("eval_count")
+        eval_duration = response.get("eval_duration")
+        prompt_eval_count = response.get("prompt_eval_count")
+
         print(f"{i}. {response['response'].strip()}")
-        print(f"   tokens generats (eval_count): {tokens}")
+        print(
+            f"   prompt_eval_count: {prompt_eval_count} | "
+            f"tokens generats (eval_count): {eval_count}"
+        )
+        if eval_count is not None and eval_duration:
+            tok_per_sec = eval_count / eval_duration * 1e9
+            print(f"   tokens/s: {tok_per_sec:.2f}")
 
 
 if __name__ == "__main__":

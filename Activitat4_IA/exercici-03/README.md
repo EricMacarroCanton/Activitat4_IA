@@ -37,15 +37,13 @@
 
 2. Quina temperatura triaríeu per a un assistent de codi? I per un generador de noms de projectes o de startups tecnològiques?
 per a un generador d'idees per a un eslògan?
+**Per a un assistent de codi triaria temperatura baixa perquè el codi necessita precisió, coherència i resultats fiables sense inventar APIs o trencar l'estructura.**
 
+   **En un generador de noms de projectes o startups tecnològiques una temperatura mitjana-alta per obtenir propostes variades i originals sense perdre el sentit.**
 
-   **Per a un assistent de codi triaria temperatura baixa perquè el codi necessita precisió, coherència i resultats fiables sense inventar APIs o trencar l'estructura.
-
-   En un generador de noms de projectes o startups tecnològiques una temperatura mitjana-alta per obtenir propostes variades i originals sense perdre el sentit.
-
-   Finalment per un generador d'idees per a un eslògan temperatura mitjana-alta ja que un bon eslògan necessita originalitat i ganxo, però ha de mantenir prou control perquè sigui entenedor i adequat al producte**
+   **Finalment per un generador d'idees per a un eslògan temperatura mitjana-alta ja que un bon eslògan necessita originalitat i ganxo, però ha de mantenir control perquè sigui entenedor i adequat al producte**
 
 3. Amb temperatura 0, el model ha donat sempre la mateixa resposta al prompt A? Era correcta? Que una resposta sigui consistent vol dir que sigui correcta? Com resoldríeu aquest problema en una aplicació real?
 
-   **Sí, amb temperatura 0.0 ha donat sempre la mateixa resposta (337821 les 3 vegades), però no era correcta. Que una resposta sigui igual només significa que el model tria sempre la mateixa continuació més probable per a aquell prompt, no que tingui raó ja que un LLM no executa aritmètica exacta com una calculadora, sinó que prediu tokens basant-se en patrons estadístics. En una aplicació real ho resoldria passant el càlcul a una eina o codi extern i validant els resultats en lloc de fiar-me del càlcul mental del model.**
+   **Sí, amb temperatura 0.0 ha donat sempre la mateixa resposta (337821 les 3 vegades), però no era correcta. Que una resposta sigui igual només significa que el model tria sempre la mateixa continuació més probable per a aquell prompt, no que tingui raó ja que un LLM no executa operacions exactes com una calculadora, sinó que prediu tokens basant-se en patrons estadístics. En una aplicació real ho resoldria passant el càlcul a una eina o codi extern i validant els resultats en lloc de fiar-me del càlcul mental del model.**
 
